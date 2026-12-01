@@ -2,6 +2,7 @@
 <html>
     <head>
         <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="Índice completo das aulas do COF com todos os livros mencionados por Olavo de Carvalho">
         <meta name="description" content="Índice com 200+ aulas e 500+ livros do COF - Curso Online de Filosofia de Olavo de Carvalho. Busca por autor, aula ou tema.">
         <meta name="description" content="Acesse gratuitamente o índice interativo das aulas do COF com todos os livros citados por Olavo de Carvalho. Filtre por data, autor ou disciplina.">
@@ -98,6 +99,18 @@
             .ver-livros:hover {
                 color: #004499;
             }
+
+            #audio-acervo { margin: 20px 0; padding: 18px; border: 1px solid #d5dce3; border-radius: 8px; background: #f7f9fb; font-size: 16px; }
+            #audio-acervo h2 { margin: 0 0 8px; }
+            #audio-acervo label { display: block; font-weight: 600; margin-top: 16px; }
+            #audio-acervo input { box-sizing: border-box; width: min(100%, 500px); padding: 10px; margin-top: 6px; font: inherit; }
+            #audio-acervo audio { display: block; width: min(100%, 600px); margin-top: 10px; }
+            #episodes { list-style: none; padding: 0; margin: 0; max-height: 260px; overflow-y: auto; }
+            #episodes li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid #dce3ea; }
+            #audio-acervo button, .ouvir-aula { font: inherit; cursor: pointer; color: #165a9e; background: white; border: 1px solid #adc1d4; border-radius: 5px; padding: 6px 10px; }
+            .actions { display: flex; gap: 12px; align-items: center; }
+            .selected { font-weight: 700; }
+            #table-wrap { overflow-x: auto; }
         </style>
         <!-- Global site tag (gtag.js) - Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-JTFFT24JP7"></script>
@@ -127,8 +140,21 @@
                 <p>
                     <strong>IndexCOF — Índice de aulas do Curso Online de Filosofia de Olavo de Carvalho</strong>
                 </p>
-                <p><a href="audios.html">🎧 Ouvir aulas em áudio</a></p>
+                <p><a href="#audio-acervo">🎧 Ir para as aulas em áudio</a> · <a href="#indice-aulas">Índice de aulas e livros</a></p>
             </header>
+            <section id="audio-acervo" aria-labelledby="titulo-audio">
+                <h2 id="titulo-audio">🎧 Aulas em áudio</h2>
+                <p>Encontre e ouça as aulas. Áudios hospedados no <a href="https://archive.org/details/COFemAudio">Internet Archive</a>; listagem baseada no <a href="https://fourble.co.uk/podcast/cofemaudio">COF em Audio no Fourble</a>.</p>
+                <strong id="playing">Selecione uma aula para ouvir</strong>
+                <audio id="player" controls preload="none">Seu navegador não suporta áudio.</audio>
+                <p id="play-error" role="status" hidden>Não foi possível reproduzir este áudio. Tente abrir o link da aula no Internet Archive.</p>
+                <label for="search">Buscar áudio por número</label>
+                <input id="search" type="search" placeholder="Ex.: 42, COF042 ou PRECOF001" autocomplete="off">
+                <p id="status" role="status">Carregando aulas…</p>
+                <ul id="episodes" aria-label="Áudios disponíveis"></ul>
+            </section>
+            <h2 id="indice-aulas">Índice de aulas e livros</h2>
+            <div id="table-wrap">
             <table>
                 <thead>
                     <tr>
@@ -3544,7 +3570,9 @@
                     </tr>
                 </tbody>
             </table>
+            </div>
         </div>
         <script src="script.js"></script>
+        <script src="audios.js" defer></script>
     </body>
 </html>

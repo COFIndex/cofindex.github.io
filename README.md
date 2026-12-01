@@ -8,7 +8,7 @@ Este projeto consiste em uma página web interativa que serve como índice compl
 
 ## 🎧 Aulas em áudio
 
-Acesse [COF em áudio](audios.html) para buscar e ouvir as aulas. Os arquivos são disponibilizados pelo [Internet Archive](https://archive.org/details/COFemAudio); a listagem foi organizada a partir do COF em Audio no Fourble.
+Acesse [IndexCOF](https://cofindex.github.io/#audio-acervo) para buscar e ouvir as aulas na mesma página do índice. Os arquivos são disponibilizados pelo [Internet Archive](https://archive.org/details/COFemAudio); a listagem foi organizada a partir do COF em Audio no Fourble.
 
 ## ✨ Funcionalidades Principais  
 

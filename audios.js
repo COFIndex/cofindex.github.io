@@ -4,75 +4,81 @@ const playing = document.getElementById('playing');
 const error = document.getElementById('play-error');
 const search = document.getElementById('search');
 const status = document.getElementById('status');
-const list = document.getElementById('episodes');
-let episodes = [];
-let selected = '';
+const tbody = document.querySelector('#table-wrap tbody');
 
-function playEpisode(episode) {
-  selected = episode.titulo;
-  playing.textContent = `Reproduzindo: ${episode.titulo}`;
-  error.hidden = true;
-  player.src = episode.url;
-  player.play().catch(() => { error.hidden = false; });
-  render();
+function normalize(text) {
+  return text.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
-
-function render() {
-  const query = search.value.trim().toUpperCase();
-  const matches = episodes.filter(({ titulo }) => titulo.includes(query) || (query && /^\d+$/.test(query) && Number(titulo.replace(/\D/g, '')) === Number(query)));
-  status.textContent = `${matches.length} ${matches.length === 1 ? 'aula encontrada' : 'aulas encontradas'}`;
-  list.replaceChildren();
-  for (const episode of matches) {
-    const item = document.createElement('li');
-    const title = document.createElement('span');
-    title.textContent = episode.titulo;
-    if (episode.titulo === selected) title.className = 'selected';
-    const actions = document.createElement('span');
-    actions.className = 'actions';
-    const link = document.createElement('a');
-    link.href = episode.url;
-    link.textContent = 'Abrir áudio';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = 'Ouvir';
-    button.setAttribute('aria-label', `Ouvir ${episode.titulo}`);
-    button.addEventListener('click', () => {
-      playEpisode(episode);
-    });
-    actions.append(link, button);
-    item.append(title, actions);
-    list.append(item);
-  }
+function filterLessons() {
+  const query = normalize(search.value.trim());
+  let count = 0;
+  tbody.querySelectorAll('tr').forEach(row => {
+    const number = row.dataset.aulaId || '';
+    const audioName = row.dataset.audioName || (number ? `COF${number.padStart(3, '0')}` : '');
+    const visible = normalize(`${row.textContent} ${audioName}`).includes(query) ||
+      (query !== '' && /^\d+$/.test(query) && Number(number) === Number(query));
+    row.hidden = !visible;
+    if (visible) count++;
+  });
+  status.textContent = `${count} ${count === 1 ? 'aula encontrada' : 'aulas encontradas'}`;
 }
-search.addEventListener('input', render);
+function attachAudio(row, episode) {
+  const cell = row.insertCell();
+  if (!episode) return;
+  row.dataset.audioName = episode.titulo;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'ouvir-aula';
+  button.textContent = 'Ouvir';
+  button.setAttribute('aria-label', `Ouvir ${episode.titulo}`);
+  button.addEventListener('click', () => {
+    playing.textContent = `Reproduzindo: ${episode.titulo}`;
+    error.hidden = true;
+    player.src = episode.url;
+    player.play().catch(() => { error.hidden = false; });
+    document.getElementById('audio-acervo').scrollIntoView({ behavior: 'smooth' });
+  });
+  const link = document.createElement('a');
+  link.href = episode.url;
+  link.textContent = 'Abrir';
+  link.setAttribute('aria-label', `Abrir áudio ${episode.titulo}`);
+  cell.append(button, ' ', link);
+}
+function newAudioRow(episode) {
+  const row = document.createElement('tr');
+  row.dataset.audioName = episode.titulo;
+  const regular = /^COF(\d+)$/.exec(episode.titulo);
+  if (regular) row.dataset.aulaId = String(Number(regular[1]));
+  const values = [regular ? row.dataset.aulaId : episode.titulo, '—', 'Informações da aula não disponíveis no índice', '—', '—'];
+  values.forEach(value => { row.insertCell().textContent = value; });
+  attachAudio(row, episode);
+  return row;
+}
+search.addEventListener('input', filterLessons);
 player.addEventListener('error', () => { error.hidden = false; });
 fetch('audios.json').then(response => {
-  if (!response.ok) throw new Error('Falha ao carregar o índice');
+  if (!response.ok) throw new Error('Falha ao carregar os áudios');
   return response.json();
- }).then(data => {
-  episodes = data;
-  render();
-  const byTitle = new Map(episodes.map(episode => [episode.titulo, episode]));
-  const header = document.querySelector('#table-wrap thead tr');
-  const th = document.createElement('th');
-  th.textContent = 'Áudio';
-  header.append(th);
-  document.querySelectorAll('#table-wrap tr.aula').forEach(row => {
-    const id = row.getAttribute('data-aula-id');
-    const episode = byTitle.get(`COF${id.padStart(3, '0')}`);
-    const cell = row.insertCell();
-    if (!episode) return;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'ouvir-aula';
-    button.textContent = 'Ouvir';
-    button.setAttribute('aria-label', `Ouvir aula ${id}`);
-    button.addEventListener('click', () => {
-      playEpisode(episode);
-      document.getElementById('audio-acervo').scrollIntoView({ behavior: 'smooth' });
-    });
-    cell.append(button);
+}).then(episodes => {
+  const byName = new Map(episodes.map(episode => [episode.titulo, episode]));
+  const existing = new Set();
+  tbody.querySelectorAll('tr.aula').forEach(row => {
+    const name = `COF${row.dataset.aulaId.padStart(3, '0')}`;
+    existing.add(name);
+    attachAudio(row, byName.get(name));
   });
+  const introductions = document.createDocumentFragment();
+  const remaining = document.createDocumentFragment();
+  episodes.forEach(episode => {
+    if (existing.has(episode.titulo)) return;
+    const row = newAudioRow(episode);
+    (episode.titulo.startsWith('PRECOF') ? introductions : remaining).append(row);
+  });
+  tbody.prepend(introductions);
+  tbody.append(remaining);
+  filterLessons();
 }).catch(() => {
-  status.textContent = 'Não foi possível carregar as aulas. Tente atualizar a página.';
+  status.textContent = 'Não foi possível carregar os áudios. O índice de aulas continua disponível.';
+  filterLessons();
+  status.textContent += ' Não foi possível carregar os áudios; tente atualizar a página.';
 });

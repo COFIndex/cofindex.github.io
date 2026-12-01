@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cofindex.github.io/sitemap.xml

@@ -68,7 +68,6 @@ td:nth-child(3) { min-width:250px; line-height:1.5; }
 td:last-child { white-space:nowrap; }
 .ouvir-aula { border:1px solid #d8e4ed; background:#eff5f9; color:#275675; font-size:13px; font-weight:700; padding:7px 12px; border-radius:7px; cursor:pointer; transition:background .2s,transform .2s; }
 .ouvir-aula:hover { background:#dcebf4; transform:translateY(-1px); }
-td:last-child a { margin-left:5px; font-size:12px; color:#7a8998; }
 .ver-livros a { color:#426b86; font-size:13px; font-weight:650; white-space:nowrap; }
 .site-footer { padding:24px 0 35px; border-top:1px solid #dfe5ec; display:flex; justify-content:space-between; color:#8995a3; font-size:13px; }
 .site-footer strong { color:#a77153; }

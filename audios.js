@@ -48,11 +48,7 @@ function attachAudio(row, episode) {
     });
     document.getElementById('audio-acervo').scrollIntoView({ behavior: 'smooth' });
   });
-  const link = document.createElement('a');
-  link.href = episode.url;
-  link.textContent = 'Abrir';
-  link.setAttribute('aria-label', `Abrir áudio ${episode.titulo}`);
-  cell.append(button, ' ', link);
+  cell.append(button);
 }
 function newAudioRow(episode) {
   const row = document.createElement('tr');

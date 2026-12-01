@@ -59,7 +59,7 @@ function newAudioRow(episode) {
   row.dataset.audioName = episode.titulo;
   const regular = /^COF(\d+)$/.exec(episode.titulo);
   if (regular) row.dataset.aulaId = String(Number(regular[1]));
-  const values = [regular ? row.dataset.aulaId : episode.titulo, '—', 'Informações da aula não disponíveis no índice', '—', '—'];
+  const values = [episode.titulo, '—', 'Informações da aula não disponíveis no índice', '—', '—'];
   values.forEach(value => { row.insertCell().textContent = value; });
   attachAudio(row, episode);
   return row;

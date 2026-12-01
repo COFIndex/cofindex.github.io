@@ -1,4 +1,4 @@
-# Índice de Aulas do Curso Online de Filosofia (COF)  
+# IndexCOF — Índice de Aulas do Curso Online de Filosofia
 
 ## Visão Geral  
 

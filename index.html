@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,107 +7,10 @@
         <meta name="description" content="Índice com 200+ aulas e 500+ livros do COF - Curso Online de Filosofia de Olavo de Carvalho. Busca por autor, aula ou tema.">
         <meta name="description" content="Acesse gratuitamente o índice interativo das aulas do COF com todos os livros citados por Olavo de Carvalho. Filtre por data, autor ou disciplina.">
         <title>IndexCOF | Índice de aulas do Curso Online de Filosofia</title>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-        <link rel="stylesheet" type="text/css" href="/static/normalize.css">
-        <style type="text/css">
-            body {
-                font-family: 'Roboto', sans-serif;
-                font-size: 14px;
-                margin: 8px 16px;
-            }
-
-            table {
-                width: 100%;
-                border-collapse: collapse;
-            }
-
-            table thead {
-                text-align: left;
-            }
-
-            table tr td, table tr th {
-                border-bottom: 1px solid #ccc;
-                padding: 0.2em 0.5em;
-            }
-
-            header {
-                border-bottom: 1px solid #aaa;
-                margin: 8px 0 0;
-            }
-
-            .display-none {
-                display: none;
-            }
-
-            .scroll-none {
-                overflow: hidden;
-            }
-
-            .blur {
-                /*filter: blur(20px);*/
-            }
-
-            #livros-modal {
-                top: 0;
-                left: 0;
-                overflow: auto;
-                position: fixed;
-                width: 100%;
-                height: 100%;
-                z-index: 101;
-                background-color: rgba(0, 0, 0, 0.3);
-            }
-
-            #livros-modal-content {
-                max-width: 550px;
-                margin: 3em auto;
-                box-sizing: border-box;
-                padding: 1em 2em;
-                background-color: #fff;
-                box-shadow: 0 0 1px 0 #aaa, 0 0 30px 0 rgba(0, 0, 0, 0.2);
-            }
-
-            #livros-modal-content p.close-modal {
-                text-align: right;
-            }
-
-            #livros-modal-content h2 {
-                /*text-align: center;*/
-            }
-
-            .livro {
-                border-top: 1px solid #000;
-                padding: 16px 0;
-            }
-
-            .livro p.quote {
-            }
-
-            .livro p.quote span {
-                font-style: italic;
-            }
-
-            #content > p:first-child {
-                font-size: 0.7em;
-            }
-
-            .ver-livros {
-                color: #0066cc;
-                text-decoration: underline;
-                cursor: pointer;
-            }
-            .ver-livros:hover {
-                color: #004499;
-            }
-
-            #audio-acervo { margin: 20px 0; padding: 18px; border: 1px solid #d5dce3; border-radius: 8px; background: #f7f9fb; font-size: 16px; }
-            #audio-acervo h2 { margin: 0 0 8px; }
-            #audio-acervo label { display: block; font-weight: 600; margin-top: 16px; }
-            #audio-acervo input { box-sizing: border-box; width: min(100%, 500px); padding: 10px; margin-top: 6px; font: inherit; }
-            #audio-acervo audio { display: block; width: min(100%, 600px); margin-top: 10px; }
-            #audio-acervo button, .ouvir-aula { font: inherit; cursor: pointer; color: #165a9e; background: white; border: 1px solid #adc1d4; border-radius: 5px; padding: 6px 10px; }
-            #table-wrap { overflow-x: auto; }
-        </style>
+        <link rel="preconnect" href="https://archive.org" crossorigin>
+        <link rel="dns-prefetch" href="https://archive.org">
+        <link rel="preconnect" href="https://dn720306.ca.archive.org" crossorigin>
+        <link rel="stylesheet" href="style.css">
         <!-- Global site tag (gtag.js) - Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-JTFFT24JP7"></script>
         <script>
@@ -132,23 +35,29 @@
             </div>
         </div>
         <div id="content">
-            <header>
-                <p>
-                    <strong>IndexCOF — Índice de aulas do Curso Online de Filosofia de Olavo de Carvalho</strong>
-                </p>
-                <p>Consulte as aulas, os livros mencionados e os áudios em um só lugar.</p>
+            <header class="site-header">
+                <a class="brand" href="./" aria-label="IndexCOF, início"><span class="brand-mark">i</span><span>Index<span>COF</span></span></a>
+                <a class="header-link" href="#indice-aulas">Explorar o acervo <span aria-hidden="true">↗</span></a>
             </header>
-            <section id="audio-acervo" aria-labelledby="titulo-audio">
-                <h2 id="titulo-audio">🎧 Aulas em áudio</h2>
-                <p>Escolha uma aula na tabela para ouvir o áudio correspondente.</p>
-                <strong id="playing">Selecione uma aula para ouvir</strong>
-                <audio id="player" controls preload="none">Seu navegador não suporta áudio.</audio>
-                <p id="play-error" role="status" hidden>Não foi possível reproduzir este áudio. Tente abrir o link da aula no Internet Archive.</p>
-                <label for="search">Buscar aula por número, título ou data</label>
-                <input id="search" type="search" placeholder="Ex.: 42, COF042, PRECOF001 ou filosofia" autocomplete="off">
-                <p id="status" role="status">Carregando aulas…</p>
+            <main>
+            <section class="hero" aria-labelledby="page-title">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span></span> ACERVO DE FILOSOFIA</p>
+                    <h1 id="page-title">Um caminho pelo <em>pensamento.</em></h1>
+                    <p class="hero-description">Explore as aulas do Curso Online de Filosofia de Olavo de Carvalho, ouça os áudios e descubra os livros mencionados em cada encontro.</p>
+                    <a class="hero-link" href="#indice-aulas">Explorar as aulas <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="hero-aside" aria-hidden="true"><div class="hero-emblem">“</div><p>UMA AULA DE CADA VEZ</p><div class="hero-lines"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="hero-note">O conhecimento começa<br>com uma boa pergunta.</div></div>
             </section>
-            <h2 id="indice-aulas">Índice de aulas e livros</h2>
+            <section id="audio-acervo" aria-labelledby="titulo-audio">
+                <div class="player-top"><div><p class="section-kicker">OUÇA E APRENDA</p><h2 id="titulo-audio">Seu espaço de escuta</h2></div><span class="player-badge"><span></span> ÁUDIO DAS AULAS</span></div>
+                <div class="player-body"><div class="player-icon" aria-hidden="true">▶</div><div class="player-info"><strong id="playing">Selecione uma aula para ouvir</strong><span id="player-status" role="status">Escolha uma aula na tabela abaixo.</span></div></div>
+                <audio id="player" controls preload="none">Seu navegador não suporta áudio.</audio>
+                <p id="play-error" role="status" hidden>Não foi possível reproduzir este áudio. Use o link “Abrir” na linha da aula para tentar diretamente.</p>
+            </section>
+            <section class="catalogue" aria-labelledby="indice-aulas">
+                <div class="catalogue-heading"><div><p class="section-kicker">EXPLORE O CONTEÚDO</p><h2 id="indice-aulas">Índice de aulas <span>&amp; livros.</span></h2><p>Datas, temas, referências e áudios reunidos em um só lugar.</p></div><span class="catalogue-count">ACERVO COMPLETO</span></div>
+                <div class="search-area"><label for="search">Buscar no acervo</label><div class="search-field"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Busque por número, título ou data..." autocomplete="off"></div><p id="status" role="status">Carregando aulas…</p></div>
             <div id="table-wrap">
             <table>
                 <thead>
@@ -3567,6 +3476,9 @@
                 </tbody>
             </table>
             </div>
+            </section>
+            </main>
+            <footer class="site-footer"><span>Index<strong>COF</strong></span><span>Um acervo para explorar, ouvir e estudar.</span></footer>
         </div>
         <script src="script.js"></script>
         <script src="audios.js" defer></script>

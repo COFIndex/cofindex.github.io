@@ -1,6 +1,7 @@
 'use strict';
 const player = document.getElementById('player');
 const playing = document.getElementById('playing');
+const playerStatus = document.getElementById('player-status');
 const error = document.getElementById('play-error');
 const search = document.getElementById('search');
 const status = document.getElementById('status');
@@ -34,8 +35,17 @@ function attachAudio(row, episode) {
   button.addEventListener('click', () => {
     playing.textContent = `Reproduzindo: ${episode.titulo}`;
     error.hidden = true;
-    player.src = episode.url;
-    player.play().catch(() => { error.hidden = false; });
+    if (player.dataset.episode !== episode.titulo) {
+      player.dataset.episode = episode.titulo;
+      player.src = episode.url;
+    }
+    playerStatus.textContent = 'Conectando ao servidor de áudio…';
+    player.play().catch(err => {
+      if (err.name !== 'AbortError') {
+        playerStatus.textContent = 'Não foi possível iniciar o áudio.';
+        error.hidden = false;
+      }
+    });
     document.getElementById('audio-acervo').scrollIntoView({ behavior: 'smooth' });
   });
   const link = document.createElement('a');
@@ -55,7 +65,11 @@ function newAudioRow(episode) {
   return row;
 }
 search.addEventListener('input', filterLessons);
-player.addEventListener('error', () => { error.hidden = false; });
+player.addEventListener('waiting', () => { playerStatus.textContent = 'Carregando áudio…'; });
+player.addEventListener('playing', () => { playerStatus.textContent = 'Em reprodução'; error.hidden = true; });
+player.addEventListener('pause', () => { if (player.currentSrc && !player.ended) playerStatus.textContent = 'Pausado'; });
+player.addEventListener('ended', () => { playerStatus.textContent = 'Reprodução concluída'; });
+player.addEventListener('error', () => { playerStatus.textContent = 'Não foi possível carregar o áudio.'; error.hidden = false; });
 fetch('audios.json').then(response => {
   if (!response.ok) throw new Error('Falha ao carregar os áudios');
   return response.json();

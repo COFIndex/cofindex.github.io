@@ -5,6 +5,31 @@ document.addEventListener('DOMContentLoaded', function() {
         const apoioLink = document.getElementById('apoio-link');
         apoioLink.href = apoioUrl;
         document.getElementById('apoio').hidden = false;
+        const convite = document.getElementById('convite-apoio');
+        const convitePagamento = document.getElementById('convite-pagamento');
+        convitePagamento.href = apoioUrl;
+        let focoAnterior;
+        let conviteJaExibido = false;
+        const fecharConvite = () => convite.close();
+        convite.querySelector('.invite-close').addEventListener('click', fecharConvite);
+        convite.querySelector('.invite-dismiss').addEventListener('click', fecharConvite);
+        convitePagamento.addEventListener('click', fecharConvite);
+        convite.addEventListener('close', () => {
+            if (focoAnterior && focoAnterior.isConnected) focoAnterior.focus();
+        });
+        const mostrarConvite = () => {
+            if (conviteJaExibido || convite.open) return;
+            if (!document.getElementById('livros-modal').classList.contains('display-none')) {
+                setTimeout(mostrarConvite, 5000);
+                return;
+            }
+            conviteJaExibido = true;
+            focoAnterior = document.activeElement;
+            convite.showModal();
+        };
+        const previaLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
+            new URLSearchParams(location.search).has('ver-convite');
+        setTimeout(mostrarConvite, previaLocal ? 300 : 30 * 60 * 1000);
     }
 
     // Get modal elements

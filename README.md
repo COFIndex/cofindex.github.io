@@ -97,3 +97,5 @@ Edite `monetizacao.js` para configurar `apoioUrl` com o endereço HTTPS da sua p
 ## Desenvolvimento e revisão
 
 O trabalho de desenvolvimento fica na branch `development`. A cada push nela e a cada pull request para `main`, o GitHub Actions valida JavaScript e JSON, executa os testes e disponibiliza o artefato `indexcof-previa` na execução do workflow. Baixe e extraia o artefato e execute `python3 -m http.server 8000` na pasta extraída; acesse `http://localhost:8000`. Configure URLs e identificadores reais antes de validar os botões. Esse workflow não publica o site: a publicação de produção continua separada e depende da integração da branch com a configuração existente do GitHub Pages.
+
+O convite de apoio aparece após 30 minutos com a página aberta, uma vez por carregamento e apenas se houver um link de apoio configurado. Para visualizar imediatamente no computador local, acesse `http://localhost:8000/?ver-convite`; esse atalho só funciona em localhost.

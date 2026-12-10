@@ -86,3 +86,17 @@ td:last-child { white-space:nowrap; }
 .book-link { display:inline-block; margin-top:10px; font-size:14px; font-weight:700; }
 .livro .affiliate-note { color:var(--muted); font-size:12px; margin-top:5px; }
 @media (max-width:720px) { .support-card:not([hidden]) { align-items:flex-start; flex-direction:column; padding:24px; } }
+#convite-apoio { width:min(440px, calc(100% - 32px)); max-height:calc(100% - 32px); padding:0; border:0; border-radius:20px; color:var(--ink); background:#fff; box-shadow:0 24px 80px #101e3150; }
+#convite-apoio::backdrop { background:#101e31b8; }
+.invite-card { position:relative; padding:38px; text-align:center; }
+.invite-close { position:absolute; right:17px; top:12px; border:0; background:transparent; color:#728092; font-size:29px; line-height:1; cursor:pointer; padding:5px 8px; }
+.invite-symbol { display:grid; place-items:center; width:58px; height:58px; margin:0 auto 22px; border-radius:50%; background:#f9eee7; color:#ba754e; font:32px Georgia,serif; }
+.invite-card .section-kicker { margin-bottom:12px; }
+.invite-card h2 { font:500 32px/1.14 Georgia,serif; letter-spacing:-.5px; margin:0 0 16px; }
+.invite-card > p:not(.section-kicker) { color:#53657a; font-size:15px; line-height:1.7; margin:0 0 12px; }
+.invite-card .invite-reassurance { font-size:14px !important; color:var(--muted) !important; margin-bottom:24px !important; }
+.invite-primary { display:block; padding:14px 18px; border-radius:9px; background:var(--navy); color:#fff; font-size:14px; font-weight:700; }
+.invite-primary span { margin-left:6px; color:#e7ad89; }
+.invite-dismiss { border:0; background:transparent; color:#697689; padding:16px 8px 0; font-size:13px; cursor:pointer; }
+.invite-dismiss:hover { text-decoration:underline; }
+@media (max-width:480px) { .invite-card { padding:34px 25px 28px; } .invite-card h2 { font-size:28px; } }

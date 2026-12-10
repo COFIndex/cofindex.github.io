@@ -1,4 +1,12 @@
 document.addEventListener('DOMContentLoaded', function() {
+    const config = window.MONETIZACAO || {};
+    const apoioUrl = MonetizacaoUtils.linkApoio(config.apoioUrl);
+    if (apoioUrl) {
+        const apoioLink = document.getElementById('apoio-link');
+        apoioLink.href = apoioUrl;
+        document.getElementById('apoio').hidden = false;
+    }
+
     // Get modal elements
     const modal = document.getElementById('livros-modal');
     const modalTitle = document.querySelector('#livros-modal-content h2 span');
@@ -42,6 +50,19 @@ document.addEventListener('DOMContentLoaded', function() {
                                 <p class="quote"><strong>Citação:</strong> <span>${livro.quote}</span></p>
                             `;
                             
+                            const link = MonetizacaoUtils.linkLivro(livro, config.amazonAssociadosTag);
+                            if (link) {
+                                const aviso = document.createElement('p');
+                                aviso.className = 'affiliate-note';
+                                aviso.textContent = 'Como associado da Amazon, o IndexCOF pode receber uma comissão por compras qualificadas.';
+                                const botao = document.createElement('a');
+                                botao.className = 'book-link';
+                                botao.href = link;
+                                botao.target = '_blank';
+                                botao.rel = 'sponsored noopener noreferrer';
+                                botao.textContent = 'Buscar este livro na Amazon ↗';
+                                livroDiv.append(botao, aviso);
+                            }
                             listaLivros.appendChild(livroDiv);
                         });
                         

@@ -79,3 +79,10 @@ td:last-child { white-space:nowrap; }
 .livro { border-top:1px solid var(--line); padding:16px 0; }.livro h3 { font-size:17px; }.livro p { margin:6px 0; }.livro .quote span { font-style:italic; }
 @media (max-width:720px) { .site-header { height:70px; }.hero { grid-template-columns:1fr; }.hero-aside { display:none; }.hero-copy { padding:36px 26px; }.hero-description { font-size:15px; } #audio-acervo { padding:22px; margin-bottom:54px; }.player-badge,.catalogue-count { display:none; } .catalogue-heading h2 { font-size:31px; } .site-footer { gap:12px; flex-direction:column; } th,td { padding:12px; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; } }
+.support-card:not([hidden]) { margin:0 0 42px; padding:28px 30px; border:1px solid #e8ded6; border-radius:15px; background:#fffaf6; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.support-card h2 { font:500 27px/1.2 Georgia,serif; margin:0 0 8px; }
+.support-card p:not(.section-kicker) { color:var(--muted); margin:0; max-width:620px; }
+.support-link { flex-shrink:0; padding:12px 18px; border-radius:8px; background:var(--navy); color:#fff; font-size:14px; font-weight:700; }
+.book-link { display:inline-block; margin-top:10px; font-size:14px; font-weight:700; }
+.livro .affiliate-note { color:var(--muted); font-size:12px; margin-top:5px; }
+@media (max-width:720px) { .support-card:not([hidden]) { align-items:flex-start; flex-direction:column; padding:24px; } }

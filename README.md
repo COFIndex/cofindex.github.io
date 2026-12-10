@@ -90,3 +90,10 @@ Para dúvidas, sugestões ou contribuições, entre em contato:
 ---
 
 *Projeto desenvolvido e mantido por Luis Pavanello – © 2023*
+## Apoio e livros afiliados
+
+Edite `monetizacao.js` para configurar `apoioUrl` com o endereço HTTPS da sua página de apoio e `amazonAssociadosTag` com seu identificador aprovado do programa Amazon Associados Brasil. Valores vazios mantêm os respectivos recursos ocultos; não há cobranças ou cadastro automáticos. Os links de livros fazem uma busca por título e autor, portanto o usuário deve conferir a edição antes de comprar. Confira as regras e divulgações exigidas pelo programa escolhido antes de ativar os links.
+
+## Desenvolvimento e revisão
+
+O trabalho de desenvolvimento fica na branch `development`. A cada push nela e a cada pull request para `main`, o GitHub Actions valida JavaScript e JSON, executa os testes e disponibiliza o artefato `indexcof-previa` na execução do workflow. Baixe e extraia o artefato e execute `python3 -m http.server 8000` na pasta extraída; acesse `http://localhost:8000`. Configure URLs e identificadores reais antes de validar os botões. Esse workflow não publica o site: a publicação de produção continua separada e depende da integração da branch com a configuração existente do GitHub Pages.

@@ -1,0 +1,35 @@
+name: Validar e preparar prévia
+on:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar JavaScript e dados
+        run: |
+          node --check script.js
+          node --check audios.js
+          node --check monetizacao.js
+          node --check monetizacao-utils.js
+          node -e "for (const f of ['data.json', 'audios.json']) JSON.parse(require('fs').readFileSync(f))"
+          node --test tests/*.test.js
+      - name: Preparar prévia estática
+        run: |
+          mkdir preview
+          cp index.html audios.html style.css script.js audios.js monetizacao.js monetizacao-utils.js data.json audios.json favicon.svg social-card.png robots.txt sitemap.xml preview/
+      - name: Disponibilizar prévia para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexcof-previa
+          path: preview/
+          retention-days: 14
